@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import hmac
 import io
 import json
 import os
@@ -150,7 +151,7 @@ def save_published_forecast(payload_dict, force_github=True):
             return False, f"บันทึกในเซิร์ฟเวอร์สำเร็จ แต่เชื่อมต่อ GitHub ไม่ได้: {e}"
 
         body = {
-            "message": "Publish latest forecast for kosichang",
+            "message": "Publish latest forecast for bangplasoi",
             "content": base64.b64encode(json_str.encode("utf-8")).decode("ascii"),
             "branch": gh_branch,
         }
@@ -239,12 +240,12 @@ def load_tide_table(filepath="tide_table.csv"):
         )
     for enc in ["utf-8-sig", "utf-8", "cp874", "tis-620"]:
         try:
-            df_t = pd.read_csv(filepath, encoding=enc)
+            df_t = pd.read_csv(filepath, encoding="utf-8", encoding_errors="replace")
             break
         except UnicodeDecodeError:
             continue
     else:
-        df_t = pd.read_csv(filepath, errors="replace")
+        df_t = pd.read_csv(filepath, encoding="utf-8", encoding_errors="replace")
 
     df_t.columns = df_t.columns.astype(str).str.strip()
     if "peak_time" not in df_t.columns:
@@ -478,12 +479,12 @@ def read_dataframe_from_bytes(raw_bytes, file_name):
     if fn_lower.endswith(".csv"):
         for enc in ["utf-8-sig", "utf-8", "cp874", "tis-620"]:
             try:
-                df_loaded = pd.read_csv(io.BytesIO(raw_bytes), encoding=enc)
+                df_loaded = pd.read_csv(io.BytesIO(raw_bytes), encoding="utf-8", encoding_errors="replace")
                 break
             except UnicodeDecodeError:
                 continue
         else:
-            df_loaded = pd.read_csv(io.BytesIO(raw_bytes), errors="replace")
+            df_loaded = pd.read_csv(io.BytesIO(raw_bytes), encoding="utf-8", encoding_errors="replace")
     else:
         xls = pd.ExcelFile(io.BytesIO(raw_bytes))
         sheet_name = "Real-Time Data" if "Real-Time Data" in xls.sheet_names else xls.sheet_names[0]
@@ -572,15 +573,15 @@ def extract_sensor_timeseries_df(raw_df, default_unit="m"):
 # ==============================================================================
 # 4. ฟังก์ชันคำนวณผลพยากรณ์สถานีบางปลาสร้อย (จากค่ากรอกทุก 5 นาที หรือไฟล์ CSV)
 # ==============================================================================
-def build_kosichang_forecast_payload(
+def build_bangplasoi_forecast_payload(
     raw_df,
     df_tide_table,
     selected_date=None,
-    H0_base=1.85,
-    A_base=0.80,
+    H0_base=0.92,
+    A_base=0.84,
     T_half=360.0,
-    warn_level=4.15,
-    crit_level=4.35,
+    warn_level=1.86,
+    crit_level=1.97,
     source_desc="บันทึกค่าระดับน้ำทุก 5 นาทีโดยเจ้าหน้าที่",
 ):
     """
@@ -839,7 +840,7 @@ def render_road_inundation_simulator(predicted_peak, time_peak_display, thai_dat
     road_geojson = load_road_geojson(ROAD_GEOJSON_FILE)
     if not road_geojson or "features" not in road_geojson:
         st.warning(
-            f"⚠️ ไม่พบไฟล์ `{ROAD_GEOJSON_FILE}` ในโฟลเดอร์โปรเจกต์ — กรุณาวางไฟล์ GeoJSON เส้นถนนไว้ในโฟลเดอร์เดียวกับ `appbps.py`"
+            f"⚠️ ไม่พบไฟล์ `{ROAD_GEOJSON_FILE}` ในโฟลเดอร์โปรเจกต์ — กรุณาวางไฟล์ GeoJSON เส้นถนนไว้ในโฟลเดอร์เดียวกับ `appbps_manual.py`"
         )
         return
 
@@ -858,8 +859,8 @@ def render_road_inundation_simulator(predicted_peak, time_peak_display, thai_dat
         if sim_mode.startswith("🎚️"):
             eval_water_level = st.slider(
                 "ปรับระดับความสูงน้ำทะเล (ม. MSL) เพื่อจำลองผลกระทบต่อเส้นถนน:",
-                min_value=3.80,
-                max_value=5.00,
+                min_value=1.60,
+                max_value=2.50,
                 value=float(np.clip(predicted_peak, 1.60, 2.50)),
                 step=0.01,
                 format="%.2f ม.",
@@ -1241,7 +1242,7 @@ def render_bangplasoi_dashboard_body(pub_data):
             f"อัปเดตเมื่อ: {pub_data.get('published_at', '-')}"
         )
     with col_btn:
-        if st.button("🔄 โหลดผลพยากรณ์ล่าสุด", key="btn_refresh_kosichang", use_container_width=True):
+        if st.button("🔄 โหลดผลพยากรณ์ล่าสุด", key="btn_refresh_bangplasoi", use_container_width=True):
             st.rerun()
 
     if pub_data.get("has_live_data") and int(pub_data.get("delay_minutes", 0)) > 0:
@@ -1330,29 +1331,43 @@ def render_bangplasoi_dashboard_body(pub_data):
 if "is_staff" not in st.session_state:
     st.session_state["is_staff"] = False
 
-STAFF_PASSWORD = get_secret_safe("STAFF_PASSWORD", "chonburi4200102")
+STAFF_PASSWORD = get_secret_safe("STAFF_PASSWORD", "")
 
 with st.sidebar:
     st.header("👤 สถานะผู้ใช้งานระบบ")
     if not st.session_state["is_staff"]:
         st.info("🌐 **โหมดผู้ใช้ทั่วไป (ดูผลพยากรณ์ล่าสุด)**")
         with st.expander("🔐 สำหรับเจ้าหน้าที่ (บันทึกค่าระดับน้ำ / อัปโหลดไฟล์)"):
-            pwd_input = st.text_input("รหัสผ่านเจ้าหน้าที่", type="password", key="staff_pwd_input")
-            if st.button("เข้าสู่ระบบเจ้าหน้าที่", use_container_width=True):
-                if pwd_input == STAFF_PASSWORD:
-                    st.session_state["is_staff"] = True
-                    st.rerun()
-                else:
-                    st.error("รหัสผ่านไม่ถูกต้อง")
+            if not STAFF_PASSWORD.strip():
+                st.warning("⚠️ ยังไม่ได้ตั้งค่า `STAFF_PASSWORD` ใน Secrets ของระบบ (ปิดการเข้าสู่ระบบชั่วคราว)")
+                st.text_input(
+                    "รหัสผ่านเจ้าหน้าที่",
+                    type="password",
+                    disabled=True,
+                    key="staff_pwd_input",
+                )
+                st.button("เข้าสู่ระบบเจ้าหน้าที่", disabled=True, use_container_width=True)
+            else:
+                pwd_input = st.text_input(
+                    "รหัสผ่านเจ้าหน้าที่",
+                    type="password",
+                    key="staff_pwd_input",
+                )
+                if st.button("เข้าสู่ระบบเจ้าหน้าที่", use_container_width=True):
+                    if hmac.compare_digest(
+                        pwd_input.encode("utf-8"),
+                        STAFF_PASSWORD.encode("utf-8"),
+                    ):
+                        st.session_state["is_staff"] = True
+                        st.rerun()
+                    else:
+                        st.error("รหัสผ่านไม่ถูกต้อง")
     else:
         st.success("🛡️ **โหมดเจ้าหน้าที่ (บันทึกข้อมูล & เผยแพร่)**")
         if st.button("🚪 ออกจากระบบ (กลับสู่หน้าผู้ใช้ทั่วไป)", use_container_width=True):
             st.session_state["is_staff"] = False
             st.rerun()
     st.divider()
-
-is_staff = st.session_state["is_staff"]
-df_tide_table = load_tide_table("tide_table.csv")
 
 # ==============================================================================
 # 8. ส่วนหัวเว็บ & การทำงานของสถานีบางปลาสร้อย
@@ -1362,7 +1377,7 @@ st.divider()
 
 params_bps = {}
 if is_staff:
-    st.sidebar.header("⚙️ พารามิเตอร์เกาะสีชัง")
+    st.sidebar.header("⚙️ พารามิเตอร์บางปลาสร้อย")
     params_bps["H0_base"] = st.sidebar.number_input("ระดับน้ำเฉลี่ยฐาน H₀ (ม.)", value=0.92, step=0.05, format="%.2f")
     params_bps["A_base"] = st.sidebar.number_input("แอมพลิจูดฐาน A (ม.)", value=0.84, step=0.02, format="%.2f")
     params_bps["T_half"] = st.sidebar.number_input("คาบเวลาน้ำขึ้น T/2 (นาที)", value=360.0, step=10.0, format="%.0f")
@@ -1390,7 +1405,7 @@ if not pub_bps:
 # เครื่องมือสำหรับเจ้าหน้าที่: กรอกค่าระดับน้ำทุก 5 นาที (หลัก) หรือ อัปโหลดไฟล์ CSV/Excel (เสริม)
 if is_staff:
     with st.container(border=True):
-        st.markdown("#### 🛠️ เครื่องมือเจ้าหน้าที่ — สถานีเกาะสีชัง (เกาะขามใหญ่)")
+        st.markdown("#### 🛠️ เครื่องมือเจ้าหน้าที่ — สถานีบางปลาสร้อย")
         bps_mode = st.radio(
             "เลือกวิธีการนำเข้าข้อมูลระดับน้ำ:",
             [
@@ -1472,7 +1487,7 @@ if is_staff:
                             "wl_m": wl_series[valid_mask].astype(float).tolist(),
                         }
                     )
-                    new_payload_bps = build_kosichang_forecast_payload(
+                    new_payload_bps = build_bangplasoi_forecast_payload(
                         raw_df=raw_manual_df,
                         df_tide_table=df_tide_table,
                         selected_date=sel_date_str,
@@ -1492,7 +1507,7 @@ if is_staff:
         # ----------------------------------------------------------------------
         else:
             uploaded_bps = st.file_uploader(
-                "อัปโหลดไฟล์ระดับน้ำสถานีเกาะสีชัง / เกาะขาม (.csv / .xlsx)",
+                "อัปโหลดไฟล์ระดับน้ำสถานีบางปลาสร้อย (.csv / .xlsx)",
                 type=["csv", "xlsx", "xls"],
                 key="staff_uploader_bps",
             )
@@ -1542,7 +1557,7 @@ if is_staff:
                     pub_bps = new_payload_bps
                     st.success(msg) if ok else st.warning(msg)
             else:
-                st.info("👆 กรุณาเลือกไฟล์ `.csv` หรือ `.xlsx` ของสถานีเกาะสีชังด้านบน แล้วกดปุ่ม \"คำนวณและเผยแพร่\"")
+                st.info("👆 กรุณาเลือกไฟล์ `.csv` หรือ `.xlsx` ของสถานีบางปลาสร้อยด้านบน แล้วกดปุ่ม \"คำนวณและเผยแพร่\"")
 
 if not pub_bps:
     st.warning("⏳ ไม่พบข้อมูลสำหรับ **สถานีบางปลาสร้อย**")
