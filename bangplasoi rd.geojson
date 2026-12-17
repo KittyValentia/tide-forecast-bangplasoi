@@ -5,8 +5,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "วงเวียนเรือใบ",
-                "overflow_level": 4.18,
-                "critical_level": 4.30
+                "overflow_level": 1.90,
+                "critical_level": 2.00
             },
             "geometry": {
                 "type": "LineString",
@@ -34,8 +34,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนเลียบสะพานแลนด์มาร์ค ตอนที่ 2",
-                "overflow_level": 4.18,
-                "critical_level": 4.35
+                "overflow_level": 1.90,
+                "critical_level": 2.00
             },
             "geometry": {
                 "type": "LineString",
@@ -59,8 +59,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนเลียบสะพานแลนด์มาร์ค ตอนที่ 1",
-                "overflow_level": 4.25,
-                "critical_level": 4.35
+                "overflow_level": 1.90,
+                "critical_level": 2.00
             },
             "geometry": {
                 "type": "LineString",
@@ -84,8 +84,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "หมู่บ้านนทีทอง",
-                "overflow_level": 4.35,
-                "critical_level": 4.38
+                "overflow_level": 1.90,
+                "critical_level": 2.00
             },
             "geometry": {
                 "type": "LineString",
@@ -105,8 +105,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนพระยาสัจจา",
-                "overflow_level": 4.35,
-                "critical_level": 4.38
+                "overflow_level": 2.00,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
@@ -130,8 +130,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนหน้าสวนสาธารณะ",
-                "overflow_level": 4.33,
-                "critical_level": 4.39
+                "overflow_level": 2.00,
+                "critical_level": 2.05
             },
             "geometry": {
                 "type": "LineString",
@@ -155,8 +155,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "วงเวียนปลาฉลาม",
-                "overflow_level": 4.36,
-                "critical_level": 4.39
+                "overflow_level": 1.97,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
@@ -180,8 +180,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนเลียบสะพานแลนด์มาร์ค ตอนที่ 3",
-                "overflow_level": 4.34,
-                "critical_level": 4.39
+                "overflow_level": 1.97,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
@@ -201,8 +201,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนหน้าโรงยิม-แยกบูรณิจ",
-                "overflow_level": 4.33,
-                "critical_level": 4.39
+                "overflow_level": 2.00,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
@@ -222,8 +222,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนแยกบูรณิจ - หน้าร้านอเมซอน",
-                "overflow_level": 4.33,
-                "critical_level": 4.36
+                "overflow_level": 2.00,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
@@ -243,8 +243,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนหน้าอำเภอ - สรรพากร",
-                "overflow_level": 4.38,
-                "critical_level": 4.41
+                "overflow_level": 2.05,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
@@ -264,8 +264,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนหน้า รร.ชลกันยานุกูล",
-                "overflow_level": 4.38,
-                "critical_level": 4.41
+                "overflow_level": 2.03,
+                "critical_level": 2.05
             },
             "geometry": {
                 "type": "LineString",
@@ -285,8 +285,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนข้าง รร.ชลกันยานุกูล",
-                "overflow_level": 4.39,
-                "critical_level": 4.45
+                "overflow_level": 2.05,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
@@ -306,8 +306,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนหลังศาลากลางจังหวัดชลบุรี",
-                "overflow_level": 4.50,
-                "critical_level": 4.80
+                "overflow_level": 2.05,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
@@ -327,8 +327,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนมนตเสวี ช่วงหน้าศาล",
-                "overflow_level": 4.50,
-                "critical_level": 4.80
+                "overflow_level": 2.05,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
@@ -348,8 +348,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนมนตเสวี ช่วงหน้าศาลากลาง",
-                "overflow_level": 4.50,
-                "critical_level": 4.80
+                "overflow_level": 2.05,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
@@ -369,8 +369,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ซอยไกรเกรียงยุค",
-                "overflow_level": 4.35,
-                "critical_level": 4.39
+                "overflow_level": 2.00,
+                "critical_level": 2.03
             },
             "geometry": {
                 "type": "LineString",
