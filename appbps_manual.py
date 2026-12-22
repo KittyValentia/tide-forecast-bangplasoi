@@ -180,11 +180,11 @@ def save_published_forecast(payload_dict, force_github=True):
 # ==============================================================================
 # 2. สมการฮาร์มอนิก & อัลกอริทึมเฉพาะสถานี[บางปลาสร้อย]
 # ==============================================================================
-def harmonic_peak_locked(t, H0, A, T_half=360.0):
+def harmonic_peak_locked(t, H0, A, T_half=540.0):
     return H0 + A * np.cos(np.pi * (t - 300.0) / T_half)
 
 
-def harmonic_anchored(t, t_anchor, h_anchor, A_base, T_half=360.0):
+def harmonic_anchored(t, t_anchor, h_anchor, A_base, T_half=540.0):
     """
     สมการเส้นโค้งฮาร์มอนิกแบบตรึงจุดตรวจวัดล่าสุด (Anchored Harmonic Curve)
     - ชดเชยช่วงที่เว้นว่างหรือข้อมูลมาช้าอัตโนมัติ และพยากรณ์ต่อเนื่องสู่จุดสูงสุดที่นาทีที่ 300
@@ -579,7 +579,7 @@ def build_bangplasoi_forecast_payload(
     selected_date=None,
     H0_base=0.92,
     A_base=0.84,
-    T_half=360.0,
+    T_half=540.0,
     warn_level=1.86,
     crit_level=1.97,
     source_desc="บันทึกค่าระดับน้ำทุก 5 นาทีโดยเจ้าหน้าที่",
@@ -1387,7 +1387,7 @@ if is_staff:
     st.sidebar.header("⚙️ พารามิเตอร์บางปลาสร้อย")
     params_bps["H0_base"] = st.sidebar.number_input("ระดับน้ำเฉลี่ยฐาน H₀ (ม.)", value=0.92, step=0.05, format="%.2f")
     params_bps["A_base"] = st.sidebar.number_input("แอมพลิจูดฐาน A (ม.)", value=0.84, step=0.02, format="%.2f")
-    params_bps["T_half"] = st.sidebar.number_input("คาบเวลาน้ำขึ้น T/2 (นาที)", value=360.0, step=10.0, format="%.0f")
+    params_bps["T_half"] = st.sidebar.number_input("คาบเวลาน้ำขึ้น T/2 (นาที)", value=540.0, step=10.0, format="%.0f")
     params_bps["warn_level"] = st.sidebar.number_input("เกณฑ์เฝ้าระวัง (Warning, ม.)", value=1.86, step=0.05, format="%.2f")
     params_bps["crit_level"] = st.sidebar.number_input("เกณฑ์วิกฤต (Critical, ม.)", value=1.97, step=0.05, format="%.2f")
 
@@ -1403,7 +1403,7 @@ if not pub_bps:
         selected_date=now_thailand().strftime("%Y-%m-%d"),
         H0_base=params_bps.get("H0_base", 0.92),
         A_base=params_bps.get("A_base", 0.84),
-        T_half=params_bps.get("T_half", 360.0),
+        T_half=params_bps.get("T_half", 540.0),
         warn_level=params_bps.get("warn_level", 1.86),
         crit_level=params_bps.get("crit_level", 1.97),
         source_desc="ตารางน้ำขึ้น-น้ำลงประจำวัน",
@@ -1500,7 +1500,7 @@ if is_staff:
                         selected_date=sel_date_str,
                         H0_base=params_bps.get("H0_base", 0.92),
                         A_base=params_bps.get("A_base", 0.84),
-                        T_half=params_bps.get("T_half", 360.0),
+                        T_half=params_bps.get("T_half", 540.0),
                         warn_level=params_bps.get("warn_level", 1.86),
                         crit_level=params_bps.get("crit_level", 1.97),
                         source_desc="บันทึกค่าระดับน้ำทุก 5 นาทีโดยเจ้าหน้าที่",
@@ -1555,7 +1555,7 @@ if is_staff:
                         selected_date=sel_d_bps,
                         H0_base=params_bps.get("H0_base", 0.92),
                         A_base=params_bps.get("A_base", 0.84),
-                        T_half=params_bps.get("T_half", 360.0),
+                        T_half=params_bps.get("T_half", 540.0),
                         warn_level=params_bps.get("warn_level", 1.86),
                         crit_level=params_bps.get("crit_level", 1.97),
                         source_desc=f"อัปโหลดไฟล์โดยเจ้าหน้าที่ ({uploaded_bps.name})",
