@@ -59,8 +59,8 @@
             "type": "Feature",
             "properties": {
                 "road_name": "ถนนเลียบสะพานแลนด์มาร์ค ตอนที่ 1",
-                "overflow_level": 1.80,
-                "critical_level": 2.00
+                "overflow_level": 1.95,
+                "critical_level": 2.10
             },
             "geometry": {
                 "type": "LineString",
