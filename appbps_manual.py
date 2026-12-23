@@ -511,7 +511,6 @@ def extract_date_from_text(text):
                 pass
     return None
 
-
 THAI_MONTH_MAP = {
     "ม.ค.": 1, "มกราคม": 1,
     "ก.พ.": 2, "กุมภาพันธ์": 2,
