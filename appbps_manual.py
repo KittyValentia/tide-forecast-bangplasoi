@@ -21,7 +21,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="ระบบพยากรณ์ระดับน้ำทะเลหนุน (บางปลาสร้อย)",
+    page_title="ระบบพยากรณ์ระดับน้ำทะเลหนุน (เทศบาลเมืองชลบุรี)",
     page_icon="🏝️",
     layout="wide",
 )
@@ -580,8 +580,8 @@ def build_bangplasoi_forecast_payload(
     H0_base=0.92,
     A_base=0.84,
     T_half=540.0,
-    warn_level=1.86,
-    crit_level=1.97,
+    warn_level=1.80,
+    crit_level=2.00,
     source_desc="บันทึกค่าระดับน้ำทุก 5 นาทีโดยเจ้าหน้าที่",
 ):
     """
@@ -677,7 +677,7 @@ def build_bangplasoi_forecast_payload(
         nowcast_180 = float(np.round(harmonic_anchored(180.0, t_last, h_last, A_eff, T_half), 2))
         time_180_str = format_thai_time(full_times_301[180])
 
-        m1_label = f"ระดับน้ำตรวจวัดล่าสุด (นาทีที่ {int(t_last)})"
+        m1_label = f"ระดับน้ำตรวจวัดล่าสุด"
         m1_val = f"{h_last:.2f} ม."
         m1_sub = (
             f"เวลา {time_last_str} (เว้นช่วงท้าย {delay_minutes} นาที | ประเมิน {time_180_str}: {nowcast_180:.2f} ม.)"
@@ -1388,8 +1388,8 @@ if is_staff:
     params_bps["H0_base"] = st.sidebar.number_input("ระดับน้ำเฉลี่ยฐาน H₀ (ม.)", value=0.92, step=0.05, format="%.2f")
     params_bps["A_base"] = st.sidebar.number_input("แอมพลิจูดฐาน A (ม.)", value=0.84, step=0.02, format="%.2f")
     params_bps["T_half"] = st.sidebar.number_input("คาบเวลาน้ำขึ้น T/2 (นาที)", value=540.0, step=10.0, format="%.0f")
-    params_bps["warn_level"] = st.sidebar.number_input("เกณฑ์เฝ้าระวัง (Warning, ม.)", value=1.86, step=0.05, format="%.2f")
-    params_bps["crit_level"] = st.sidebar.number_input("เกณฑ์วิกฤต (Critical, ม.)", value=1.97, step=0.05, format="%.2f")
+    params_bps["warn_level"] = st.sidebar.number_input("เกณฑ์เฝ้าระวัง (Warning, ม.)", value=1.80, step=0.05, format="%.2f")
+    params_bps["crit_level"] = st.sidebar.number_input("เกณฑ์วิกฤต (Critical, ม.)", value=2.00, step=0.05, format="%.2f")
 
 # โหลดผลพยากรณ์รอบล่าสุดที่เคยเผยแพร่ไว้ก่อนเสมอ
 published_all = load_all_published_forecasts()
@@ -1404,8 +1404,8 @@ if not pub_bps:
         H0_base=params_bps.get("H0_base", 0.92),
         A_base=params_bps.get("A_base", 0.84),
         T_half=params_bps.get("T_half", 540.0),
-        warn_level=params_bps.get("warn_level", 1.86),
-        crit_level=params_bps.get("crit_level", 1.97),
+        warn_level=params_bps.get("warn_level", 1.80),
+        crit_level=params_bps.get("crit_level", 2.00),
         source_desc="ตารางน้ำขึ้น-น้ำลงประจำวัน",
     )
 
@@ -1501,8 +1501,8 @@ if is_staff:
                         H0_base=params_bps.get("H0_base", 0.92),
                         A_base=params_bps.get("A_base", 0.84),
                         T_half=params_bps.get("T_half", 540.0),
-                        warn_level=params_bps.get("warn_level", 1.86),
-                        crit_level=params_bps.get("crit_level", 1.97),
+                        warn_level=params_bps.get("warn_level", 1.80),
+                        crit_level=params_bps.get("crit_level", 2.00),
                         source_desc="บันทึกค่าระดับน้ำทุก 5 นาทีโดยเจ้าหน้าที่",
                     )
                     ok, msg = save_published_forecast(new_payload_bps, force_github=True)
@@ -1556,8 +1556,8 @@ if is_staff:
                         H0_base=params_bps.get("H0_base", 0.92),
                         A_base=params_bps.get("A_base", 0.84),
                         T_half=params_bps.get("T_half", 540.0),
-                        warn_level=params_bps.get("warn_level", 1.86),
-                        crit_level=params_bps.get("crit_level", 1.97),
+                        warn_level=params_bps.get("warn_level", 1.80),
+                        crit_level=params_bps.get("crit_level", 2.00),
                         source_desc=f"อัปโหลดไฟล์โดยเจ้าหน้าที่ ({uploaded_bps.name})",
                     )
                     ok, msg = save_published_forecast(new_payload_bps, force_github=True)
