@@ -37,9 +37,6 @@ PUBLISH_FILE = "published_forecast.json"
 ROAD_GEOJSON_FILE = "bangplasoi rd.geojson"
 TZ_TH = timezone(timedelta(hours=7))
 
-PUBLISH_FILE = "published_forecast.json"
-ROAD_GEOJSON_FILE = "bangplasoi rd.geojson"
-TZ_TH = timezone(timedelta(hours=7))
 
 THAI_MONTHS_SHORT = [
     "", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
@@ -138,7 +135,7 @@ header[data-testid="stHeader"] {{
     min-width: 66px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.96);
-    padding: 0px;
+    padding: 5px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -510,6 +507,7 @@ def extract_date_from_text(text):
             except ValueError:
                 pass
     return None
+
 
 THAI_MONTH_MAP = {
     "ม.ค.": 1, "มกราคม": 1,
